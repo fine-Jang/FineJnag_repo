@@ -451,8 +451,113 @@ nav.side a.on .np{color:#fff}
 .toolbar{position:sticky;top:0;z-index:5;background:var(--paper)}
 @media print{.prog,.tbtns{display:none}.toolbar{position:static}details.cl ol{columns:1}}
 
-</style></head><body><main><div class="toolbar"><span></span><span class="prog"><span class="prog-t">진행</span><span class="prog-bar"><i id="progBar"></i></span><span id="progN">0 / 174</span></span><span class="tbtns"><button type="button" id="btnNext">다음 미완료 단계</button><button type="button" id="btnReset">체크 초기화</button><button type="button" onclick="window.print">인쇄</button><span class="tag">VERSION 1.1 / 작업 수행용 · 반입 후</span></span></div>
-<div class="layout"><nav class="side" aria-label="목차"><div class="side-title">목차</div><a href="#intro">문서 안내<span class="np" data-np="intro"></span></a><a href="#s0">00 작업 전에 정해져 있어야 하는 것<span class="np" data-np="s0"></span></a><a class="sub" href="#0-1-환경변수-파일-ocpenv-Bastion-root">0-1. 환경변수 파일 ocp.env (Bastion, root)<span class="np" data-np="0-1-환경변수-파일-ocpenv-Bastion-root"></span></a><a href="#s1">01 반입 후 (Bastion에서)<span class="np" data-np="s1"></span></a><a class="sub" href="#1-5-반입물-풀기와-해시-확인">1-5. 반입물 풀기와 해시 확인<span class="np" data-np="1-5-반입물-풀기와-해시-확인"></span></a><a class="sub" href="#1-6-반입할-파일-목록-반입-전-준비-문서">1-6. 반입할 파일 목록 (반입 전 준비 문서)<span class="np" data-np="1-6-반입할-파일-목록-반입-전-준비-문서"></span></a><a class="sub" href="#1-7-반입-뒤-Bastion에서-미러-레지스트리에-올리기">1-7. 반입 뒤 Bastion에서 (미러 레지스트리에 올리기)<span class="np" data-np="1-7-반입-뒤-Bastion에서-미러-레지스트리에-올리기"></span></a><a class="sub" href="#1-8-VDDK-이미지-만들기-Bastion">1-8. VDDK 이미지 만들기 (Bastion)<span class="np" data-np="1-8-VDDK-이미지-만들기-Bastion"></span></a><a href="#s2">02 순서 개요<span class="np" data-np="s2"></span></a><a href="#s3">03 외부망<span class="np" data-np="s3"></span></a><a class="sub" href="#3-1-Bastion-준비">3-1. Bastion 준비<span class="np" data-np="3-1-Bastion-준비"></span></a><a class="sub" href="#3-2-Master-KVM-서버-구성">3-2. Master KVM 서버 구성<span class="np" data-np="3-2-Master-KVM-서버-구성"></span></a><a class="sub" href="#3-3-로드밸런서-HAProxy">3-3. 로드밸런서 (HAProxy)<span class="np" data-np="3-3-로드밸런서-HAProxy"></span></a><a class="sub" href="#3-4-Ignition-파일과-RHCOS-설치">3-4. Ignition 파일과 RHCOS 설치<span class="np" data-np="3-4-Ignition-파일과-RHCOS-설치"></span></a><a class="sub" href="#3-5-로그인-CSR-승인-설치-완료">3-5. 로그인, CSR 승인, 설치 완료<span class="np" data-np="3-5-로그인-CSR-승인-설치-완료"></span></a><a class="sub" href="#3-6-하이퍼바이저-비우기">3-6. 하이퍼바이저 비우기<span class="np" data-np="3-6-하이퍼바이저-비우기"></span></a><a class="sub" href="#3-7-되돌릴-수-없는-단계-앞-확인">3-7. 되돌릴 수 없는 단계 앞 확인<span class="np" data-np="3-7-되돌릴-수-없는-단계-앞-확인"></span></a><a class="sub" href="#3-8-HV02를-Worker-1로-전환">3-8. HV#02를 Worker1로 전환<span class="np" data-np="3-8-HV02를-Worker-1로-전환"></span></a><a class="sub" href="#3-8b-ingress-기본-인증서를-직접-만든-와일드카드로-교체">3-8b. ingress 기본 인증서를 직접 만든 와일드카드로 교체<span class="np" data-np="3-8b-ingress-기본-인증서를-직접-만든-와일드카드로-교체"></span></a><a class="sub" href="#3-9-대상-클러스터-준비">3-9. 대상 클러스터 준비<span class="np" data-np="3-9-대상-클러스터-준비"></span></a><a class="sub" href="#3-10-이관과-Worker-2-전환">3-10. 이관과 Worker2 전환<span class="np" data-np="3-10-이관과-Worker-2-전환"></span></a><a class="sub" href="#3-11-etcd-백업-설정">3-11. etcd 백업 설정<span class="np" data-np="3-11-etcd-백업-설정"></span></a><a class="sub" href="#3-12-OSUS업데이트-서비스와-CVO-연결">3-12. OSUS(업데이트 서비스)와 CVO 연결<span class="np" data-np="3-12-OSUS업데이트-서비스와-CVO-연결"></span></a><a href="#s4">04 이관 전 VM 점검<span class="np" data-np="s4"></span></a><a href="#s5">05 MTV 이관 절차<span class="np" data-np="s5"></span></a><a href="#s6">06 이관 뒤 확인<span class="np" data-np="s6"></span></a><a href="#s7">07 내부망<span class="np" data-np="s7"></span></a><a href="#sources">출처<span class="np" data-np="sources"></span></a></nav><div class="content">
+
+/* v1.1 가독성·목차 보정 — 2026-11-24 */
+:root{--toolbar-height:60px;--anchor-offset:calc(var(--toolbar-height) + 20px)}
+main{width:100%;max-width:1560px}
+.layout{grid-template-columns:280px minmax(0,1fr)}
+.layout>*,.content{min-width:0;max-width:100%}
+nav.side{
+  position:sticky;top:calc(var(--toolbar-height) + 16px);
+  max-height:calc(100vh - var(--toolbar-height) - 32px);
+  max-height:calc(100dvh - var(--toolbar-height) - 32px);
+  display:block;flex-wrap:nowrap;overflow-y:auto;overflow-x:hidden;
+  scrollbar-gutter:stable;overscroll-behavior:contain;
+  padding:10px;border:1px solid var(--line);border-top:4px solid var(--navy)
+}
+nav.side .side-title{
+  position:sticky;top:0;z-index:2;background:var(--surface);
+  font-size:13px;font-weight:800;letter-spacing:1px;color:var(--navy);
+  padding:8px 8px 10px;border-bottom:1px solid var(--line);margin-bottom:8px
+}
+nav.side a{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:10px;
+  min-width:0;padding:8px;border-radius:5px;font-size:14px;line-height:1.55;white-space:normal
+}
+nav.side a:not(.sub){margin-top:7px}
+nav.side .toc-label{min-width:0;overflow-wrap:anywhere;word-break:keep-all}
+nav.side a.sub{
+  margin-left:8px;padding:6px 8px 6px 12px;border-left:1px solid var(--line);
+  border-radius:0 5px 5px 0;font-size:13px;font-weight:500
+}
+nav.side a.sub.on{border-left-color:var(--navy-2)}
+nav.side a:focus-visible,button:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+.np{
+  align-self:start;justify-self:end;min-width:36px;margin-top:2px;padding:2px 5px;
+  border-radius:4px;background:var(--soft);font-size:11px;line-height:1.45;
+  font-variant-numeric:tabular-nums;white-space:nowrap
+}
+.np:empty{display:none}
+.np.full{color:#166534;background:#e8f6ee}
+nav.side a.on .np{color:#fff;background:rgba(255,255,255,.16)}
+nav.side a.sub.on .np{color:var(--navy);background:#d6e3f2}
+.toolbar{
+  position:sticky;top:0;z-index:10;background:var(--paper);
+  gap:12px;padding:10px 0;border-bottom:1px solid var(--line)
+}
+.tbtns{min-width:0;justify-content:flex-end}
+.tbtns .tag{font-size:12px;letter-spacing:.3px;line-height:1.5}
+section,h2,h3,h4,h5,.step{scroll-margin-top:var(--anchor-offset)}
+.content p,.content li{overflow-wrap:anywhere}
+section table code{white-space:normal;overflow-wrap:anywhere}
+.cmd-h{max-width:100%;overflow-wrap:anywhere;line-height:1.65}
+pre{max-width:100%;tab-size:4}
+pre .hd-open:after{position:static;display:block;width:fit-content;max-width:100%;margin:4px 0 2px;white-space:normal}
+.step{
+  align-items:flex-start;min-width:0;margin:24px 0 0;padding:10px 12px;
+  border:0;border-left:4px solid var(--navy);border-bottom:1px solid var(--line)
+}
+.step label{
+  display:grid;grid-template-columns:18px 26px minmax(0,1fr);align-items:start;
+  gap:9px;flex:1;min-width:0;line-height:1.65
+}
+.step input{margin-top:3px}
+.step .sn{margin-top:2px}
+.step .st{
+  display:block;min-width:0;padding:0;font-size:14.5px;font-weight:700;line-height:1.65;
+  white-space:normal;word-break:keep-all;overflow-wrap:anywhere
+}
+.sk{align-self:flex-start;margin-top:3px;white-space:nowrap;line-height:1.7}
+.cl-l{min-width:0;overflow-wrap:anywhere}
+details.cl li a{min-width:0;overflow-wrap:anywhere}
+@media(max-width:1000px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:20px}
+  nav.side{position:static;max-height:340px;max-height:min(42dvh,340px)}
+  nav.side a.sub{display:grid}
+  nav.side .side-title{display:block;padding-top:4px}
+  .eyebrow{max-width:100%;overflow-wrap:anywhere}
+}
+@media(max-width:600px){
+  main{padding:12px}
+  .toolbar{gap:8px;padding:8px 0}
+  .tbtns{justify-content:flex-start}
+  .tbtns button{font-size:13px;padding:7px 10px}
+  .prog-bar{width:110px}
+  header{padding:24px 18px}
+  .eyebrow{max-width:100%;font-size:10px;letter-spacing:1.5px}
+  h1{font-size:25px;line-height:1.45}
+  section{padding:22px 16px;margin-top:20px}
+  h2{font-size:21px;line-height:1.5}
+  h3{font-size:18px;line-height:1.5}
+  nav.side{max-height:300px;max-height:min(38dvh,300px)}
+  .step{padding:10px 9px;gap:7px}
+  .step label{grid-template-columns:18px 24px minmax(0,1fr);gap:7px}
+  .step .st{font-size:14px}
+  details.cl ol{columns:1;padding:6px 10px 12px}
+  details.cl li{gap:6px}
+  .cl-bar{width:80px}
+  details .dbody{padding:6px 12px 12px}
+}
+@media print{
+  :root{--toolbar-height:0px}
+  main{width:auto}
+  .toolbar,nav.side{display:none}
+  .layout{display:block}
+  pre .hd-open:after{font-size:9px}
+}
+
+</style></head><body><main><div class="toolbar"><span class="prog"><span class="prog-t">진행</span><span class="prog-bar"><i id="progBar"></i></span><span id="progN">0 / 174</span></span><span class="tbtns"><button type="button" id="btnNext">다음 미완료 단계</button><button type="button" id="btnReset">체크 초기화</button><button type="button" onclick="window.print()">인쇄</button><span class="tag">VERSION 1.1 / 작업 수행용 · 반입 후</span></span></div>
+<div class="layout"><nav class="side" aria-label="목차"><div class="side-title">목차</div><a href="#intro"><span class="toc-label">문서 안내</span><span class="np" data-np="intro"></span></a><a href="#s0"><span class="toc-label">00 작업 전에 정해져 있어야 하는 것</span><span class="np" data-np="s0"></span></a><a class="sub" href="#0-1-환경변수-파일-ocpenv-Bastion-root"><span class="toc-label">0-1. 환경변수 파일 ocp.env (Bastion, root)</span><span class="np" data-np="0-1-환경변수-파일-ocpenv-Bastion-root"></span></a><a href="#s1"><span class="toc-label">01 반입 후 (Bastion에서)</span><span class="np" data-np="s1"></span></a><a class="sub" href="#1-5-반입물-풀기와-해시-확인"><span class="toc-label">1-5. 반입물 풀기와 해시 확인</span><span class="np" data-np="1-5-반입물-풀기와-해시-확인"></span></a><a class="sub" href="#1-6-반입할-파일-목록-반입-전-준비-문서"><span class="toc-label">1-6. 반입할 파일 목록 (반입 전 준비 문서)</span><span class="np" data-np="1-6-반입할-파일-목록-반입-전-준비-문서"></span></a><a class="sub" href="#1-7-반입-뒤-Bastion에서-미러-레지스트리에-올리기"><span class="toc-label">1-7. 반입 뒤 Bastion에서 (미러 레지스트리에 올리기)</span><span class="np" data-np="1-7-반입-뒤-Bastion에서-미러-레지스트리에-올리기"></span></a><a class="sub" href="#1-8-VDDK-이미지-만들기-Bastion"><span class="toc-label">1-8. VDDK 이미지 만들기 (Bastion)</span><span class="np" data-np="1-8-VDDK-이미지-만들기-Bastion"></span></a><a href="#s2"><span class="toc-label">02 순서 개요</span><span class="np" data-np="s2"></span></a><a href="#s3"><span class="toc-label">03 외부망</span><span class="np" data-np="s3"></span></a><a class="sub" href="#3-1-Bastion-준비"><span class="toc-label">3-1. Bastion 준비</span><span class="np" data-np="3-1-Bastion-준비"></span></a><a class="sub" href="#3-2-Master-KVM-서버-구성"><span class="toc-label">3-2. Master KVM 서버 구성</span><span class="np" data-np="3-2-Master-KVM-서버-구성"></span></a><a class="sub" href="#3-3-로드밸런서-HAProxy"><span class="toc-label">3-3. 로드밸런서 (HAProxy)</span><span class="np" data-np="3-3-로드밸런서-HAProxy"></span></a><a class="sub" href="#3-4-Ignition-파일과-RHCOS-설치"><span class="toc-label">3-4. Ignition 파일과 RHCOS 설치</span><span class="np" data-np="3-4-Ignition-파일과-RHCOS-설치"></span></a><a class="sub" href="#3-5-로그인-CSR-승인-설치-완료"><span class="toc-label">3-5. 로그인, CSR 승인, 설치 완료</span><span class="np" data-np="3-5-로그인-CSR-승인-설치-완료"></span></a><a class="sub" href="#3-6-하이퍼바이저-비우기"><span class="toc-label">3-6. 하이퍼바이저 비우기</span><span class="np" data-np="3-6-하이퍼바이저-비우기"></span></a><a class="sub" href="#3-7-되돌릴-수-없는-단계-앞-확인"><span class="toc-label">3-7. 되돌릴 수 없는 단계 앞 확인</span><span class="np" data-np="3-7-되돌릴-수-없는-단계-앞-확인"></span></a><a class="sub" href="#3-8-HV02를-Worker-1로-전환"><span class="toc-label">3-8. HV#02를 Worker1로 전환</span><span class="np" data-np="3-8-HV02를-Worker-1로-전환"></span></a><a class="sub" href="#3-8b-ingress-기본-인증서를-직접-만든-와일드카드로-교체"><span class="toc-label">3-8b. ingress 기본 인증서를 직접 만든 와일드카드로 교체</span><span class="np" data-np="3-8b-ingress-기본-인증서를-직접-만든-와일드카드로-교체"></span></a><a class="sub" href="#3-9-대상-클러스터-준비"><span class="toc-label">3-9. 대상 클러스터 준비</span><span class="np" data-np="3-9-대상-클러스터-준비"></span></a><a class="sub" href="#3-10-이관과-Worker-2-전환"><span class="toc-label">3-10. 이관과 Worker2 전환</span><span class="np" data-np="3-10-이관과-Worker-2-전환"></span></a><a class="sub" href="#3-11-etcd-백업-설정"><span class="toc-label">3-11. etcd 백업 설정</span><span class="np" data-np="3-11-etcd-백업-설정"></span></a><a class="sub" href="#3-12-OSUS업데이트-서비스와-CVO-연결"><span class="toc-label">3-12. OSUS(업데이트 서비스)와 CVO 연결</span><span class="np" data-np="3-12-OSUS업데이트-서비스와-CVO-연결"></span></a><a href="#s4"><span class="toc-label">04 이관 전 VM 점검</span><span class="np" data-np="s4"></span></a><a href="#s5"><span class="toc-label">05 MTV 이관 절차</span><span class="np" data-np="s5"></span></a><a href="#s6"><span class="toc-label">06 이관 뒤 확인</span><span class="np" data-np="s6"></span></a><a href="#s7"><span class="toc-label">07 내부망</span><span class="np" data-np="s7"></span></a><a href="#sources"><span class="toc-label">출처</span><span class="np" data-np="sources"></span></a></nav><div class="content">
 <header><div class="eyebrow">SGIS INFRASTRUCTURE / MIGRATION WORK GUIDE</div><h1>국가데이터처 SGIS 오픈플랫폼<br>VMware → OpenShift MTV 이관 작업 가이드</h1><p>반입 후 Bastion 작업 → 외부망 OCP 설치·하이퍼바이저 전환 → 이관 전 VM 점검 → MTV 이관 → 이관 후 확인 → 내부망</p><p>실제 작업 수행용 · 수정일 2026.11.24 · OCP 4.22 · MTV 2.12 · 외부망 먼저 수행 후 내부망 적용</p></header>
 <section id="intro"><h2>문서 안내</h2>
 <p>설계 내용(확인할 것, 구성도, 설계 항목)은 <a href="http://192.168.0.8/work-prep/2026-10-10-vmware-to-ocp-migration-design.html">작업 준비의 설계 페이지</a>에 있음. 이 가이드는 실제 작업 순서만 다룸. 설계 페이지의 확인할 것이 풀리기 전에는 순서와 값이 바뀔 수 있음.</p><details class="note"><summary>시험·검증 기록</summary><div class="dbody"><p>명령과 클릭 순서는 <a href="http://192.168.0.8/work-prep/2026-10-10-mtv-test-guide.html">테스트-2 MTV</a>에서 11-15에 한 번 시험했음. 시험하지 않은 부분은 해당 장에 <span class="mk q">확인 필요</span>로 남겼음.</p></div></details>
@@ -2944,9 +3049,46 @@ sed -i 's/^NAME=.*/NAME=<span class="ph">&lt;새 NIC 이름&gt;</span>/; s/^DEVI
 <footer>국가데이터처 SGIS MTV 이관 작업 가이드 · VERSION 1.1</footer>
 </div></div></main>
 <script>
-(function(){var links=[].slice.call(document.querySelectorAll('nav.side a'));var map={};links.forEach(function(a){var id=a.getAttribute('href').slice(1);var el=document.getElementById(id);if(el)map[id]={a:a,el:el}});
-function upd(){var cur=null;for(var id in map){if(map[id].el.getBoundingClientRect().top<120)cur=id}links.forEach(function(a){a.classList.remove('on')});if(cur){map[cur].a.classList.add('on');var a=map[cur].a,n=a.parentNode;if(a.offsetTop<n.scrollTop||a.offsetTop>n.scrollTop+n.clientHeight-40)n.scrollTop=a.offsetTop-80}}
-window.addEventListener('scroll',upd,{passive:true});upd();})();
+(function(){
+  var nav=document.querySelector('nav.side'),toolbar=document.querySelector('.toolbar');
+  var links=[].slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var items=links.map(function(a){
+    var id=a.getAttribute('href').slice(1);
+    try{id=decodeURIComponent(id)}catch(e){}
+    return {a:a,el:document.getElementById(id)};
+  }).filter(function(item){return item.el});
+  var active=null,pending=false,toolbarHeight=0;
+  function update(){
+    pending=false;
+    var current=items[0]||null,offset=toolbarHeight+24;
+    items.forEach(function(item){if(item.el.getBoundingClientRect().top<=offset)current=item});
+    if(window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-2)current=items[items.length-1]||current;
+    if(!current||current===active)return;
+    active=current;
+    items.forEach(function(item){
+      var selected=item===current;
+      item.a.classList.toggle('on',selected);
+      if(selected)item.a.setAttribute('aria-current','location');
+      else item.a.removeAttribute('aria-current');
+    });
+    var row=current.a.getBoundingClientRect(),box=nav.getBoundingClientRect();
+    var title=nav.querySelector('.side-title');
+    var top=box.top+(title?title.offsetHeight:0)+10,bottom=box.bottom-10;
+    if(row.top<top)nav.scrollTop-=top-row.top;
+    else if(row.bottom>bottom)nav.scrollTop+=row.bottom-bottom;
+  }
+  function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+  function measure(){
+    toolbarHeight=Math.ceil(toolbar.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--toolbar-height',toolbarHeight+'px');
+    schedule();
+  }
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',measure);
+  window.addEventListener('hashchange',schedule);
+  if(window.ResizeObserver)new ResizeObserver(measure).observe(toolbar);
+  measure();
+})();
 </script>
 <script>
 (function(){
